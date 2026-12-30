@@ -2,21 +2,30 @@ import streamlit as st
 import joblib
 import numpy as np 
 import pandas as pd
+from pathlib import Path
 
 # Load the trained model. 
-model = joblib.load("Life_Expectancy_Prediction.pkl")
+APP_DIR = Path(__file__).resolve().parent
+model = joblib.load(APP_DIR / "Life_Expectancy_Prediction.pkl")
 
 # Load the scaler. 
-scaler = joblib.load("Scaler.pkl")
+scaler = joblib.load(APP_DIR / "Scaler.pkl")
 
 # Load the list of model columns. 
-model_columns = joblib.load("Model_Columns.pkl") # The list of 100+ columns. 
+model_columns = joblib.load(APP_DIR / "Model_Columns.pkl") # The list of 100+ columns. 
 
 # Load the dataset to get the list of countries.
-df_lep = pd.read_csv("D:/AI_ML_DS Course_IIT Guwahati (Sept 2025-June 2026)/Assignments/11_Machine Learning (ML)/02_Supervised ML/01_Life Expectancy Prediction Project/Life Expectancy Data.csv") 
+DATA_PATH = APP_DIR / "Life Expectancy Data.csv"
+if not DATA_PATH.is_file():
+    st.error(f"Dataset file not found: {DATA_PATH}")
+    st.stop()
+df_lep = pd.read_csv(DATA_PATH) 
 
 # Get unique names, remove empty ones, and sort them A-Z.
-country_list = sorted(df_lep["Country"].unique())
+country_list = sorted(df_lep["Country"].dropna().astype(str).unique())
+if not country_list:
+    st.error("No country values were found in the dataset.")
+    st.stop()
 
 st.title("Life Expectancy Prediction")
 
