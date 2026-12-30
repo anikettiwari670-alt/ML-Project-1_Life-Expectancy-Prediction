@@ -28,6 +28,7 @@ if not country_list:
     st.stop()
 
 st.title("Life Expectancy Prediction")
+st.info("Educational model estimate only; it is not an official public-health forecast or individual medical prediction.")
 
 st.write("Please Enter the Following Details to Predict Life Expectancy:")
 
